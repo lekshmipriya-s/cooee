@@ -199,7 +199,7 @@ const App = () => {
   useEffect(() => {
     let timerInterval = null;
     if (upiPaymentStatus === 'pending') {
-      let timeLeft = 600; // 10 minutes in seconds
+      let timeLeft = 600; 
       setUpiTimer(timeLeft);
       timerInterval = setInterval(() => {
         setUpiTimer(prevTime => {
@@ -301,7 +301,7 @@ const App = () => {
 
   const validateForm = () => {
     const errors = {};
-    const nameRegex = /^[A-Za-z]+$/;
+    const nameRegex = /^[A-Za-z\s]+$/;
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
    
     const phoneRegex = /^\d+$/;
@@ -317,7 +317,7 @@ const App = () => {
 
     if (paymentMethod === 'creditCard') {
       if (!cardRegex.test(cardNumber)) { errors.cardNumber = 'Card number must be exactly 16 digits.'; }
-      if (!expiryRegex.test(expiry)) { errors.expiry = 'Invalid expiry date (MM/YY format).'; }
+      if (!expiryRegex.test(expiry)) { errors.expiry = 'Expiry date must be in MM/YY format.'; }
       if (!cvcRegex.test(cvc)) { errors.cvc = 'CVC must be 3 or 4 digits.'; }
     } else if (paymentMethod === 'upi') {
       if (!upiRegex.test(upiId)) { errors.upiId = 'Please enter a valid UPI ID (e.g., username@bank).'; }
@@ -329,7 +329,7 @@ const App = () => {
 
   
   const isFormValid = () => {
-    const nameRegex = /^[A-Za-z]+$/;
+    const nameRegex = /^[A-Za-z\s]+$/;
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     
     const phoneRegex = /^\d+$/;
@@ -620,18 +620,18 @@ const App = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-medium mb-1" htmlFor="firstName">First Name</label>
-                    <input type="text" id="firstName" value={firstName} onChange={(e) => setFirstName(e.target.value)} className="w-full px-4 py-2 rounded-xl bg-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500" required />
+                    <input type="text" id="firstName"value={firstName} onChange={(e) => {setFirstName(e.target.value);validateForm();}} onBlur={validateForm} className="w-full px-4 py-2 rounded-xl bg-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500"required/>
                     {formErrors.firstName && <span className="text-red-400 text-sm">{formErrors.firstName}</span>}
                   </div>
                   <div>
                     <label className="block text-sm font-medium mb-1" htmlFor="lastName">Last Name</label>
-                    <input type="text" id="lastName" value={lastName} onChange={(e) => setLastName(e.target.value)} className="w-full px-4 py-2 rounded-xl bg-gray-800 focus:outline-none focus:ring-2 focus:focus:ring-blue-500" required />
+                    <input type="text" id="lastName" value={lastName} onChange={(e) => {setLastName(e.target.value);validateForm();}} onBlur={validateForm} className="w-full px-4 py-2 rounded-xl bg-gray-800 focus:outline-none focus:ring-2 focus:focus:ring-blue-500" required />
                     {formErrors.lastName && <span className="text-red-400 text-sm">{formErrors.lastName}</span>}
                   </div>
                 </div>
                 <div>
                   <label className="block text-sm font-medium mb-1" htmlFor="email">Email Address</label>
-                  <input type="email" id="email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full px-4 py-2 rounded-xl bg-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500" required />
+                  <input type="email" id="email" value={email} onChange={(e) => {setEmail(e.target.value);validateForm();}} onBlur={validateForm} className="w-full px-4 py-2 rounded-xl bg-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500" required />
                   {formErrors.email && <span className="text-red-400 text-sm">{formErrors.email}</span>}
                 </div>
                 <div>
@@ -692,18 +692,18 @@ const App = () => {
                   <div className="space-y-4">
                     <div>
                       <label className="block text-sm font-medium mb-1" htmlFor="card">Card Number</label>
-                      <input type="text" id="card" value={cardNumber} onChange={(e) => setCardNumber(e.target.value)} className="w-full px-4 py-2 rounded-xl bg-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="XXXX XXXX XXXX XXXX" required />
+                      <input type="text" id="card" value={cardNumber} onChange={(e) => {setCardNumber(e.target.value);validateForm();}} onBlur={validateForm} className="w-full px-4 py-2 rounded-xl bg-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="XXXX XXXX XXXX XXXX" required />
                       {formErrors.cardNumber && <span className="text-red-400 text-sm">{formErrors.cardNumber}</span>}
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div>
                         <label className="block text-sm font-medium mb-1" htmlFor="expiry">Expiry</label>
-                        <input type="text" id="expiry" value={expiry} onChange={(e) => setExpiry(e.target.value)} className="w-full px-4 py-2 rounded-xl bg-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="MM/YY" required />
+                        <input type="text" id="expiry" value={expiry} onChange={(e) => {setExpiry(e.target.value);validateForm();}} onBlur={validateForm} className="w-full px-4 py-2 rounded-xl bg-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="MM/YY" required />
                         {formErrors.expiry && <span className="text-red-400 text-sm">{formErrors.expiry}</span>}
                       </div>
                       <div>
                         <label className="block text-sm font-medium mb-1" htmlFor="cvc">CVC</label>
-                        <input type="text" id="cvc" value={cvc} onChange={(e) => setCvc(e.target.value)} className="w-full px-4 py-2 rounded-xl bg-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="CVC" required />
+                        <input type="text" id="cvc" value={cvc} onChange={(e) => {setCvc(e.target.value);validateForm();}} onBlur={validateForm} className="w-full px-4 py-2 rounded-xl bg-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="CVC" required />
                         {formErrors.cvc && <span className="text-red-400 text-sm">{formErrors.cvc}</span>}
                       </div>
                     </div>
@@ -714,7 +714,7 @@ const App = () => {
                   <div className="space-y-4">
                     <div>
                       <label className="block text-sm font-medium mb-1" htmlFor="upiId">UPI ID</label>
-                      <input type="text" id="upiId" value={upiId} onChange={(e) => setUpiId(e.target.value)} className="w-full px-4 py-2 rounded-xl bg-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="username@bank" required />
+                      <input type="text" id="upiId" value={upiId} onChange={(e) => {setUpiId(e.target.value);validateForm();}} onBlur={validateForm} className="w-full px-4 py-2 rounded-xl bg-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="username@bank" required />
                       {formErrors.upiId && <span className="text-red-400 text-sm">{formErrors.upiId}</span>}
                     </div>
                   </div>
@@ -801,7 +801,7 @@ const App = () => {
         <div className="flex items-center justify-between px-4 py-4 md:px-8 bg-gray-950 shadow-lg border-b border-gray-800">
           <div className="flex items-baseline space-x-4">
             <div className="text-3xl font-bold text-blue-500">cooee</div>
-            <span className="hidden md:block text-sm text-gray-400">Your next number. Made simple.</span>
+            <span className="hidden md:block text-sm text-gray-400">Your next number. Made simple</span>
           </div>
           <a href="#" className="text-white font-semibold hover:text-gray-300 transition-colors pr-4">Sign up</a>
         </div>
