@@ -13,6 +13,7 @@ If you are developing a production application, we recommend using TypeScript wi
 
 
 Cooee Signup Flow
+
 This project is a technical assessment that recreates the multi-step signup and number purchase flow from callcooee.com using React. The application is a single-page, front-end experience built to simulate the user onboarding process.
 
 Architecture Overview
